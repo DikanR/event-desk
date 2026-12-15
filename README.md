@@ -50,6 +50,7 @@ Set the MySQL connection in `.env` and set `DB_DATABASE=event_attendance`. Gener
 
 ```powershell
 php artisan migrate
+php artisan db:seed
 php artisan serve
 ```
 
@@ -59,6 +60,7 @@ php artisan serve
 cd flutter_application
 flutter pub get
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
+flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1 (If using Chrome)
 ```
 
 For a physical phone or release build, use a reachable HTTPS endpoint that serves JSON. See the [hosted API note](flutter_application/README.md#api-configuration).
