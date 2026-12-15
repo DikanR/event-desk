@@ -56,7 +56,9 @@ class _HomeState extends State<Home> {
           body: Center(
             child: Retry(
               'Unable to restore your session.',
-              () => setState(() => ready = widget.api.restore()),
+              () => setState(() {
+                ready = widget.api.restore();
+              }),
             ),
           ),
         );

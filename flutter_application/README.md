@@ -1,25 +1,161 @@
-# Event Desk
+[← Event Desk](../README.md) · [Laravel API](../web-api/README.md) · [Run the app](#run-the-app) · [Refresh screenshots](#refresh-screenshots)
 
-Android Flutter client for the event attendance API. Explore is public. Sign in to reserve a seat or open a QR pass from My Events. Approved organizers see Manage, where they can publish drafts, scan passes, search the roster, and review attendance.
+# Event Desk for Android
 
-## Run locally
+Browse events without an account. Sign in to reserve a seat and retrieve a personal QR pass. Approved organizers also get **Manage**, where they publish drafts and check in arrivals.
 
-Debug and release builds use `https://qr-event-attendance.free.je/api/v1` by default. From this directory, run:
+| Explore | My pass | At the door |
+| :---: | :---: | :---: |
+| <img src="docs/screens/explore.png" width="238" alt="Explore"> | <img src="docs/screens/pass.png" width="238" alt="My pass"> | <img src="docs/screens/accepted.png" width="238" alt="At the door"> |
+
+## Mobile gallery
+
+These 50 screenshots come from the Flutter app at **390 × 844 logical pixels**, exported as 780 × 1688 PNGs. The [widget suite](test/gallery_test.dart) uses fictional attendees, an inert QR payload and simulated server decisions. The black camera preview is a test stand-in. Each section follows a task, including empty and failure states.
+
+<details open>
+<summary><strong>Explore and filter</strong> · 11 screens</summary>
+
+| Upcoming events | Conference | Seminar |
+| :---: | :---: | :---: |
+| <img src="docs/screens/explore.png" width="238" alt="Upcoming events"> | <img src="docs/screens/conference.png" width="238" alt="Conference"> | <img src="docs/screens/seminar.png" width="238" alt="Seminar"> |
+
+| Workshop | No matches & reset | No upcoming events |
+| :---: | :---: | :---: |
+| <img src="docs/screens/workshop.png" width="238" alt="Workshop"> | <img src="docs/screens/no-results.png" width="238" alt="No matches & reset"> | <img src="docs/screens/empty.png" width="238" alt="No upcoming events"> |
+
+| Loading | Connection lost | Session recovery |
+| :---: | :---: | :---: |
+| <img src="docs/screens/loading.png" width="238" alt="Loading"> | <img src="docs/screens/offline.png" width="238" alt="Connection lost"> | <img src="docs/screens/session.png" width="238" alt="Session recovery"> |
+
+| First page | Last page |
+| :---: | :---: |
+| <img src="docs/screens/page-one.png" width="238" alt="First page"> | <img src="docs/screens/page-two.png" width="238" alt="Last page"> |
+
+</details>
+
+<details>
+<summary><strong>Accounts and access</strong> · 6 screens</summary>
+
+| Guest view | Sign in | Invalid credentials |
+| :---: | :---: | :---: |
+| <img src="docs/screens/guest.png" width="238" alt="Guest view"> | <img src="docs/screens/login.png" width="238" alt="Sign in"> | <img src="docs/screens/login-error.png" width="238" alt="Invalid credentials"> |
+
+| Create account | Missing name | No bookings |
+| :---: | :---: | :---: |
+| <img src="docs/screens/signup.png" width="238" alt="Create account"> | <img src="docs/screens/validation.png" width="238" alt="Missing name"> | <img src="docs/screens/no-passes.png" width="238" alt="No bookings"> |
+
+</details>
+
+<details>
+<summary><strong>Reservations and passes</strong> · 9 screens</summary>
+
+| Open registration | Full | Deadline passed |
+| :---: | :---: | :---: |
+| <img src="docs/screens/details.png" width="238" alt="Open registration"> | <img src="docs/screens/full.png" width="238" alt="Full"> | <img src="docs/screens/closed.png" width="238" alt="Deadline passed"> |
+
+| Last seat taken | Saved despite timeout | Already registered |
+| :---: | :---: | :---: |
+| <img src="docs/screens/sold-out.png" width="238" alt="Last seat taken"> | <img src="docs/screens/recovered.png" width="238" alt="Saved despite timeout"> | <img src="docs/screens/reserved.png" width="238" alt="Already registered"> |
+
+| My Events | Personal QR pass | Details unavailable |
+| :---: | :---: | :---: |
+| <img src="docs/screens/passes.png" width="238" alt="My Events"> | <img src="docs/screens/pass.png" width="238" alt="Personal QR pass"> | <img src="docs/screens/detail-error.png" width="238" alt="Details unavailable"> |
+
+</details>
+
+<details>
+<summary><strong>Drafts and publication</strong> · 9 screens</summary>
+
+| No managed events | Manage Events | New draft |
+| :---: | :---: | :---: |
+| <img src="docs/screens/no-events.png" width="238" alt="No managed events"> | <img src="docs/screens/manage.png" width="238" alt="Manage Events"> | <img src="docs/screens/create.png" width="238" alt="New draft"> |
+
+| Missing title | Edit details | Date picker |
+| :---: | :---: | :---: |
+| <img src="docs/screens/draft-error.png" width="238" alt="Missing title"> | <img src="docs/screens/edit.png" width="238" alt="Edit details"> | <img src="docs/screens/calendar.png" width="238" alt="Date picker"> |
+
+| Time picker | Review schedule | Rejected schedule |
+| :---: | :---: | :---: |
+| <img src="docs/screens/time.png" width="238" alt="Time picker"> | <img src="docs/screens/review.png" width="238" alt="Review schedule"> | <img src="docs/screens/publish-error.png" width="238" alt="Rejected schedule"> |
+
+</details>
+
+<details>
+<summary><strong>Attendance and manual lookup</strong> · 7 screens</summary>
+
+| Empty roster | Attendance summary | No match |
+| :---: | :---: | :---: |
+| <img src="docs/screens/zero.png" width="238" alt="Empty roster"> | <img src="docs/screens/roster.png" width="238" alt="Attendance summary"> | <img src="docs/screens/no-match.png" width="238" alt="No match"> |
+
+| Matching names | Reference search | Confirm identity |
+| :---: | :---: | :---: |
+| <img src="docs/screens/names.png" width="238" alt="Matching names"> | <img src="docs/screens/lookup.png" width="238" alt="Reference search"> | <img src="docs/screens/confirm.png" width="238" alt="Confirm identity"> |
+
+| Manual admission |
+| :---: |
+| <img src="docs/screens/manual.png" width="238" alt="Manual admission"> |
+
+</details>
+
+<details>
+<summary><strong>Scan and resolve</strong> · 8 screens</summary>
+
+| Simulated preview | Permission denied | First admission |
+| :---: | :---: | :---: |
+| <img src="docs/screens/camera.png" width="238" alt="Simulated preview"> | <img src="docs/screens/denied.png" width="238" alt="Permission denied"> | <img src="docs/screens/accepted.png" width="238" alt="First admission"> |
+
+| Repeat scan | Wrong event | Window closed |
+| :---: | :---: | :---: |
+| <img src="docs/screens/already_admitted.png" width="238" alt="Repeat scan"> | <img src="docs/screens/invalid_for_event.png" width="238" alt="Wrong event"> | <img src="docs/screens/window_closed.png" width="238" alt="Window closed"> |
+
+| Access denied | Pending confirmation |
+| :---: | :---: |
+| <img src="docs/screens/unauthorized.png" width="238" alt="Access denied"> | <img src="docs/screens/pending.png" width="238" alt="Pending confirmation"> |
+
+</details>
+
+## Run the app
+
+From `flutter_application`, start an Android device or emulator and run the following commands. The [repository guide](../README.md#run-the-project) includes the Laravel setup and organizer approval steps.
 
 ```sh
 flutter pub get
-flutter run
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
 ```
 
-The host must accept direct mobile requests and return JSON without a browser challenge. To override the server, supply the complete API base URL, including the version.
+### API configuration
+
+| Target | Value for `API_BASE_URL` |
+| --- | --- |
+| Android emulator with Artisan | `http://10.0.2.2:8000/api/v1` |
+| Android emulator with the XAMPP alias | `http://10.0.2.2/event-attendance/api/v1` |
+| Physical device or release | A reachable HTTPS URL ending in `/api/v1` |
+
+The [client](lib/api.dart) currently defaults to `http://qr-event-attendance.free.je/api/v1`. Release builds require an explicit HTTPS override with this default. The hosted HTTPS events endpoint returned an HTML browser challenge during verification. Check that `GET /events` returns a JSON object with a `data` array before using an endpoint for sign-in.
 
 ```sh
-flutter run --dart-define=API_BASE_URL=https://your-host.example/api/v1
 flutter build apk --release --dart-define=API_BASE_URL=https://your-host.example/api/v1
 ```
 
-Release builds require HTTPS. To test organizer access, approve the attendee account with the Laravel operator command documented in the API setup, then sign in again. Allow camera access for QR scanning, or use roster lookup at the same event desk.
+## Tests
 
-## Verify
+```sh
+flutter analyze
+flutter test
+```
 
-Run `flutter analyze` and `flutter test` in this directory. Rehearse QR scanning on physical Android phones against staging before pilot use.
+The [interaction tests](test/attendance_test.dart) check filter preservation and retrying the same booking after a lost admission response. The [gallery tests](test/gallery_test.dart) navigate the production screens, check disabled reservation buttons, recover from failed requests, and verify that two camera callbacks trigger one submission.
+
+### Refresh screenshots
+
+Run this from `flutter_application` with a Flutter SDK that includes the Roboto fonts under `engine/src/flutter/txt/third_party/fonts`. The test loads Material icons from the app bundle.
+
+```sh
+flutter test --dart-define=CAPTURE=true test/gallery_test.dart
+```
+
+The capture flag writes [the PNG files](docs/screens/). Ordinary test runs leave the gallery untouched. Review the changed images alongside the UI changes.
+
+### Physical device checks
+
+Use two Android phones and a staging event. Display a pass on one phone, scan it on the other, and scan again to verify the original admission time. Deny camera access and confirm the same booking through manual lookup. Refresh the roster and check that it counts one arrival. Repeat with another event’s pass to verify rejection.

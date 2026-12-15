@@ -1,4 +1,15 @@
-# Event Attendance REST API
+[← Event Desk](../README.md) · [Flutter app](../flutter_application/README.md) · [Screen gallery](../flutter_application/README.md#mobile-gallery)
+
+# Event Desk REST API
+
+Laravel owns the seat count, issues personal passes and records the first admission for each registration. The Android app uses the same check-in endpoint for QR scans and confirmed roster matches.
+
+| Reserve a seat | Retrieve a pass | Reconcile attendance |
+| :---: | :---: | :---: |
+| <img src="../flutter_application/docs/screens/details.png" width="220" alt="Event availability"> | <img src="../flutter_application/docs/screens/pass.png" width="220" alt="Sample QR pass"> | <img src="../flutter_application/docs/screens/roster.png" width="220" alt="Organizer roster and turnout"> |
+| `POST /events/{id}/registrations` | `GET /me/registrations/{id}` | `GET /organizer/events/{id}/summary` |
+
+*Examples from the Flutter test gallery use fictional data. Paths below are relative to `/api/v1`.*
 
 Laravel 12 serves JSON under `/api/v1`. On this XAMPP installation the base URL is `http://localhost/event-attendance/api/v1`. Apache serves only Laravel's `public` directory. XAMPP's MariaDB uses Laravel's `mysql` connection and InnoDB tables.
 

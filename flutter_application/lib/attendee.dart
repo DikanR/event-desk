@@ -210,7 +210,9 @@ class _EventState extends State<EventPage> {
         ? widget.api.existingPass(widget.id)
         : Future<Json?>.value(),
   ]);
-  void reload() => setState(() => details = load());
+  void reload() => setState(() {
+    details = load();
+  });
   Future<void> reserve() async {
     setState(() => busy = true);
     try {
