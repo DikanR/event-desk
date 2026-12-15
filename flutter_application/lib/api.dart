@@ -19,7 +19,7 @@ class AttendanceApi extends ChangeNotifier {
   static const storage = FlutterSecureStorage();
   static const base = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: kReleaseMode ? '' : 'http://10.0.2.2/event-attendance/api/v1',
+    defaultValue: 'http://qr-event-attendance.free.je/api/v1',
   );
   String get storageKey => 'attendance.session.$base';
   Json? session;
@@ -77,6 +77,12 @@ class AttendanceApi extends ChangeNotifier {
         throw ApiError(
           'The service could not confirm the request. Please retry.',
           uncertain: true,
+        );
+      }
+      if (response.body.trimLeft().startsWith('<')) {
+        throw ApiError(
+          'The API host returned a web page instead of JSON. Check the server configuration.',
+          uncertain: method != 'GET',
         );
       }
       final Json data = response.body.isEmpty

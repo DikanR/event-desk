@@ -4,14 +4,14 @@ Android Flutter client for the event attendance API. Explore is public. Sign in 
 
 ## Run locally
 
-Start the Laravel service and database as described in [the API setup](../web-api/README.md). From this directory, run:
+Debug and release builds use `https://qr-event-attendance.free.je/api/v1` by default. From this directory, run:
 
 ```sh
 flutter pub get
 flutter run
 ```
 
-Debug builds default to the Android emulator address for the project's XAMPP Apache mapping. For a different server, supply the complete API base URL, including the version. A physical phone needs a server address reachable from the phone.
+The host must accept direct mobile requests and return JSON without a browser challenge. To override the server, supply the complete API base URL, including the version.
 
 ```sh
 flutter run --dart-define=API_BASE_URL=https://your-host.example/api/v1
