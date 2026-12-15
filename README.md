@@ -1,9 +1,12 @@
 <div align="center">
 
+<img src="flutter_application/docs/event-desk.png" width="112" alt="Event Desk app icon">
+
 # Event Desk
 
 **Reserve a seat, show a QR pass, and count arrivals from one shared roster.**
 
+![App version](https://img.shields.io/badge/app-v1.0.0-073E35)
 ![Flutter](https://img.shields.io/badge/Flutter-Android-02569B?logo=flutter&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-12-BF362B?logo=laravel&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-InnoDB-245676?logo=mysql&logoColor=white)

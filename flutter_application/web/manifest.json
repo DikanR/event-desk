@@ -1,11 +1,11 @@
 {
-    "name": "flutter_application",
-    "short_name": "flutter_application",
+    "name": "Event Desk",
+    "short_name": "Event Desk",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#073E35",
+    "theme_color": "#073E35",
+    "description": "Discover events, reserve seats and check in with a QR pass.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

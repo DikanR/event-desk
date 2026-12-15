@@ -1,5 +1,7 @@
 [← Event Desk](../README.md) · [Flutter app](../flutter_application/README.md) · [Screen gallery](../flutter_application/README.md#mobile-gallery)
 
+<img src="../flutter_application/docs/event-desk.png" width="80" align="right" alt="Event Desk app icon">
+
 # Event Desk REST API
 
 Laravel owns the seat count, issues personal passes and records the first admission for each registration. The Android app uses the same check-in endpoint for QR scans and confirmed roster matches.

@@ -1,6 +1,10 @@
 [← Event Desk](../README.md) · [Laravel API](../web-api/README.md) · [Run the app](#run-the-app) · [Refresh screenshots](#refresh-screenshots)
 
+<img src="docs/event-desk.png" width="80" align="right" alt="Event Desk app icon">
+
 # Event Desk for Android
+
+![App version](https://img.shields.io/badge/app-v1.0.0-073E35)
 
 Browse events without an account. Sign in to reserve a seat and retrieve a personal QR pass. Approved organizers also get **Manage**, where they publish drafts and check in arrivals.
 
