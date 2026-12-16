@@ -20,11 +20,10 @@ jobs:
           ref: wasmer-api
           fetch-depth: 0
 
-      - name: Merge main into wasmer-api
+      - name: Replace wasmer-api with main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main wasmer-api
-          git switch wasmer-api
-          git merge --no-edit --allow-unrelated-histories origin/main
-          git push origin wasmer-api
+          git switch --force-create wasmer-api origin/main
+          git push --force-with-lease origin wasmer-api
