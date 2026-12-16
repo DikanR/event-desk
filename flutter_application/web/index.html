@@ -1,24 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Discover events, reserve seats and check in with a QR pass.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover conferences, seminars, and workshops, reserve a seat, and check in with a personal QR pass.">
+
+  <!-- Open Graph / Twitter preview cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Event Desk — Event Discovery &amp; QR Check-In">
+  <meta property="og:description" content="Reserve a seat, show your QR pass, and count arrivals from one shared roster.">
+  <meta property="og:image" content="https://event-desk.wasmer.app/icons/Icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Event Desk — Event Discovery &amp; QR Check-In">
+  <meta name="twitter:description" content="Reserve a seat, show your QR pass, and count arrivals from one shared roster.">
+  <meta name="twitter:image" content="https://event-desk.wasmer.app/icons/Icon-512.png">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -31,16 +29,93 @@
 
   <title>Event Desk</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #f6f8f4;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #app-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background-color: #f6f8f4;
+      color: #073e35;
+      transition: opacity 0.25s ease-out;
+      z-index: 9999;
+    }
+    #app-loader.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background-color: #073e35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(7, 62, 53, 0.14);
+    }
+    .loader-badge img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+    }
+    .loader-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .loader-track {
+      width: 140px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: #dce5df;
+      overflow: hidden;
+    }
+    .loader-bar {
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background-color: #27594c;
+      animation: slide 1.1s ease-in-out infinite;
+    }
+    @keyframes slide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="app-loader" role="status" aria-live="polite" aria-label="Loading Event Desk">
+    <div class="loader-badge">
+      <img src="icons/Icon-192.png" alt="Event Desk icon">
+    </div>
+    <div class="loader-title">Event Desk</div>
+    <div class="loader-track">
+      <div class="loader-bar"></div>
+    </div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('app-loader');
+      if (!loader) return;
+      loader.classList.add('fade-out');
+      setTimeout(function () {
+        if (loader.parentNode) loader.parentNode.removeChild(loader);
+      }, 260);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

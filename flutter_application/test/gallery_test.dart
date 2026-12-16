@@ -549,9 +549,11 @@ void main() {
     await tap('Save draft');
     api.rejectPublish = true;
     await tap('Publish event');
+    await tap('Publish');
     await shot('publish-error', 'Check the event dates');
     api.rejectPublish = false;
     await tap('Publish event');
+    await tap('Publish');
     expect(find.text('Scan a pass'), findsOneWidget);
   });
   testWidgets('Roster search, cancel and manual confirmation', (t) async {
@@ -566,10 +568,12 @@ void main() {
     await search('A37B82FE41D906CA');
     await shot('lookup', 'Awaiting arrival');
     await tap('Rani Putri');
+    await tap('Continue anyway');
     await shot('confirm', 'Admit this attendee?');
     await tap('Cancel');
     expect(api.entries, isEmpty);
     await tap('Rani Putri');
+    await tap('Continue anyway');
     await tap('Confirm check-in');
     await shot('manual', 'Admission confirmed');
     expect(api.entries.single['registration_id'], 42);
@@ -587,10 +591,12 @@ void main() {
       await tap('Manage');
       await tap('Flutter Studio');
       await tap('Scan a pass');
+      await tap('Continue anyway');
       await shot('denied', 'Camera unavailable');
       await tap('Look up attendee');
       camera.denied = false;
       await tap('Scan a pass');
+      await tap('Continue anyway');
       await shot('camera', 'Simulated camera');
       for (final decision in {
         'accepted': 'Admission confirmed',
