@@ -20,10 +20,17 @@ jobs:
           ref: wasmer-api
           fetch-depth: 0
 
-      - name: Replace wasmer-api with main
+      - name: Replace wasmer-api with the web-api folder from main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main wasmer-api
-          git switch --force-create wasmer-api origin/main
+          git switch wasmer-api
+          git rm -r --ignore-unmatch .
+          git checkout origin/main -- web-api
+          shopt -s dotglob
+          mv web-api/* .
+          rmdir web-api
+          git add -A
+          git commit -m "Replace wasmer-api with web-api from main"
           git push --force-with-lease origin wasmer-api
