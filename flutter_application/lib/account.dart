@@ -15,6 +15,7 @@ class _AccountState extends State<AccountPage> {
       email = TextEditingController(),
       password = TextEditingController();
   bool register = false, busy = false;
+  String accountType = 'attendee';
   String? error;
   @override
   void dispose() {
@@ -35,6 +36,7 @@ class _AccountState extends State<AccountPage> {
         'email': email.text.trim(),
         'password': password.text,
         if (register) 'name': name.text.trim(),
+        if (register) 'account_type': accountType,
       });
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
@@ -61,6 +63,33 @@ class _AccountState extends State<AccountPage> {
               decoration: const InputDecoration(labelText: 'Name'),
               validator: (v) => v!.trim().isEmpty ? 'Enter your name' : null,
             ),
+          if (register) ...[
+            const SizedBox(height: 16),
+            Text(
+              'Account type',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            RadioGroup<String>(
+              groupValue: accountType,
+              onChanged: (value) => setState(() => accountType = value!),
+              child: const Column(
+                children: [
+                  RadioListTile<String>(
+                    value: 'attendee',
+                    title: Text('Attendee'),
+                    subtitle: Text('Discover events and reserve a seat.'),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                  RadioListTile<String>(
+                    value: 'organizer',
+                    title: Text('Organizer'),
+                    subtitle: Text('Create events and manage check-in.'),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                ],
+              ),
+            ),
+          ],
           TextFormField(
             controller: email,
             keyboardType: TextInputType.emailAddress,

@@ -6,7 +6,7 @@
 
 ![App version](https://img.shields.io/badge/app-v1.0.0-073E35)
 
-Browse events without an account. Sign in to reserve a seat and retrieve a personal QR pass. Approved organizers also get **Manage**, where they publish drafts and check in arrivals.
+Browse events without an account. Choose **Attendee** at sign-up to reserve a seat and retrieve a personal QR pass. Choose **Organizer** to create events, manage the roster and check in arrivals.
 
 | Explore | My pass | At the door |
 | :---: | :---: | :---: |

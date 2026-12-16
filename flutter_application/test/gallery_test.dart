@@ -132,7 +132,7 @@ class GalleryApi extends AttendanceApi {
   @override
   Future<void> authenticate(bool register, Json fields) async {
     if (denyLogin) throw ApiError('Invalid credentials.');
-    login();
+    login(organizer: fields['account_type'] == 'organizer');
   }
 
   @override
@@ -373,6 +373,20 @@ void main() {
 
   setUp(() {
     api = GalleryApi();
+  });
+  testWidgets('New organizer registration receives the organizer navigation', (
+    t,
+  ) async {
+    await start(t);
+    await t.tap(find.byTooltip('Sign in'));
+    await t.pumpAndSettle();
+    await tap('Create an attendee account');
+    await t.enterText(find.byType(TextField).first, 'Event Host');
+    await t.enterText(find.byType(TextField).at(1), 'host@example.org');
+    await t.enterText(find.byType(TextField).last, 'example123');
+    await tap('Organizer');
+    await tap('Create account');
+    expect(find.text('Manage'), findsOneWidget);
   });
   testWidgets('Restore failure, paging in both directions and sign-out', (
     t,
