@@ -36,7 +36,7 @@ Use JSON request bodies and `Accept: application/json`. For protected calls, sen
 
 ## Organizer operations
 
-After the organizer has signed up, the operator can run `php artisan organizer:approve person@example.com`. All paths below start with `/organizer/events` and require an approved organizer's token. Event-specific calls require ownership.
+During sign-up, choose the Organizer account type to receive organizer access immediately. Attendee accounts cannot manage events. All paths below start with `/organizer/events` and require an organizer's token. Event-specific calls require ownership.
 
 | Method | Suffix | Purpose |
 | --- | --- | --- |
