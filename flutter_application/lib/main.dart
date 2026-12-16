@@ -100,6 +100,10 @@ class MainApp extends StatelessWidget {
       seedColor: const Color(0xff27594c),
       surface: const Color(0xfff6f8f4),
     );
+    final baseTheme = ThemeData(
+      colorScheme: baseScheme,
+      useMaterial3: true,
+    );
     const brandGreen = Color(0xff27594c);
     final borderSide = BorderSide(
       color: baseScheme.outlineVariant.withValues(alpha: 0.75),
@@ -150,7 +154,7 @@ class MainApp extends StatelessWidget {
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           scrolledUnderElevation: 0.5,
-          titleTextStyle: TextStyle(
+          titleTextStyle: baseTheme.textTheme.titleLarge?.copyWith(
             fontSize: 21,
             fontWeight: FontWeight.w700,
             color: baseScheme.onSurface,
@@ -177,7 +181,7 @@ class MainApp extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
             ),
-            textStyle: const TextStyle(
+            textStyle: baseTheme.textTheme.labelLarge?.copyWith(
               fontWeight: FontWeight.w600,
               fontSize: 15,
             ),
@@ -190,7 +194,7 @@ class MainApp extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
             ),
             side: BorderSide(color: baseScheme.outline.withValues(alpha: 0.6)),
-            textStyle: const TextStyle(
+            textStyle: baseTheme.textTheme.labelLarge?.copyWith(
               fontWeight: FontWeight.w600,
               fontSize: 15,
             ),
@@ -240,7 +244,7 @@ class MainApp extends StatelessWidget {
           indicatorColor: baseScheme.primaryContainer,
           labelTextStyle: WidgetStateProperty.resolveWith((states) {
             final selected = states.contains(WidgetState.selected);
-            return TextStyle(
+            return baseTheme.textTheme.labelMedium?.copyWith(
               fontSize: 12,
               fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
               color: selected ? baseScheme.primary : baseScheme.onSurfaceVariant,

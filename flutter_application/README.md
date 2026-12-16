@@ -6,15 +6,15 @@
 
 ![App version](https://img.shields.io/badge/app-v1.0.0-073E35)
 
-Browse events without an account. Choose **Attendee** at sign-up to reserve a seat and retrieve a personal QR pass. Choose **Organizer** to create events, manage the roster and check in arrivals.
+Browse events without an account. Choose **Attendee** at sign-up to reserve a seat and retrieve a personal QR pass. Choose **Organizer** to create events, manage the roster and check in arrivals. Open **Profile** to view your account role, activity counts and session status.
 
-| Explore | My pass | At the door |
-| :---: | :---: | :---: |
-| <img src="docs/screens/explore.png" width="238" alt="Explore"> | <img src="docs/screens/pass.png" width="238" alt="My pass"> | <img src="docs/screens/accepted.png" width="238" alt="At the door"> |
+| Explore | My pass | At the door | Profile |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screens/explore.png" width="190" alt="Explore"> | <img src="docs/screens/pass.png" width="190" alt="My pass"> | <img src="docs/screens/accepted.png" width="190" alt="At the door"> | <img src="docs/screens/profile-attendee.png" width="190" alt="Profile"> |
 
 ## Mobile gallery
 
-These 50 screenshots come from the Flutter app at **390 × 844 logical pixels**, exported as 780 × 1688 PNGs. The [widget suite](test/gallery_test.dart) uses fictional attendees, an inert QR payload and simulated server decisions. The black camera preview is a test stand-in. Each section follows a task, including empty and failure states.
+These 58 screenshots come from the Flutter app at **390 × 844 logical pixels**, exported as 780 × 1688 PNGs. The [widget suite](test/gallery_test.dart) uses fictional attendees, an inert QR payload and simulated server decisions. The black camera preview is a test stand-in. Each section follows a task, including empty, error and confirmation dialog states.
 
 <details open>
 <summary><strong>Explore and filter</strong> · 11 screens</summary>
@@ -51,6 +51,19 @@ These 50 screenshots come from the Flutter app at **390 × 844 logical pixels**,
 </details>
 
 <details>
+<summary><strong>Profile and session</strong> · 5 screens</summary>
+
+| Guest profile | Attendee profile | Organizer profile |
+| :---: | :---: | :---: |
+| <img src="docs/screens/profile-guest.png" width="238" alt="Guest profile"> | <img src="docs/screens/profile-attendee.png" width="238" alt="Attendee profile"> | <img src="docs/screens/profile-organizer.png" width="238" alt="Organizer profile"> |
+
+| Activity retry | Sign-out confirmation |
+| :---: | :---: |
+| <img src="docs/screens/profile-error.png" width="238" alt="Activity retry"> | <img src="docs/screens/sign-out-confirm.png" width="238" alt="Sign-out confirmation"> |
+
+</details>
+
+<details>
 <summary><strong>Reservations and passes</strong> · 9 screens</summary>
 
 | Open registration | Full | Deadline passed |
@@ -68,36 +81,40 @@ These 50 screenshots come from the Flutter app at **390 × 844 logical pixels**,
 </details>
 
 <details>
-<summary><strong>Drafts and publication</strong> · 9 screens</summary>
+<summary><strong>Drafts and publication</strong> · 11 screens</summary>
 
 | No managed events | Manage Events | New draft |
 | :---: | :---: | :---: |
 | <img src="docs/screens/no-events.png" width="238" alt="No managed events"> | <img src="docs/screens/manage.png" width="238" alt="Manage Events"> | <img src="docs/screens/create.png" width="238" alt="New draft"> |
 
-| Missing title | Edit details | Date picker |
+| Missing title | Discard draft prompt | Edit details |
 | :---: | :---: | :---: |
-| <img src="docs/screens/draft-error.png" width="238" alt="Missing title"> | <img src="docs/screens/edit.png" width="238" alt="Edit details"> | <img src="docs/screens/calendar.png" width="238" alt="Date picker"> |
+| <img src="docs/screens/draft-error.png" width="238" alt="Missing title"> | <img src="docs/screens/discard-confirm.png" width="238" alt="Discard draft prompt"> | <img src="docs/screens/edit.png" width="238" alt="Edit details"> |
 
-| Time picker | Review schedule | Rejected schedule |
+| Date picker | Time picker | Review schedule |
 | :---: | :---: | :---: |
-| <img src="docs/screens/time.png" width="238" alt="Time picker"> | <img src="docs/screens/review.png" width="238" alt="Review schedule"> | <img src="docs/screens/publish-error.png" width="238" alt="Rejected schedule"> |
+| <img src="docs/screens/calendar.png" width="238" alt="Date picker"> | <img src="docs/screens/time.png" width="238" alt="Time picker"> | <img src="docs/screens/review.png" width="238" alt="Review schedule"> |
+
+| Confirm publication | Rejected schedule |
+| :---: | :---: |
+| <img src="docs/screens/publish-confirm.png" width="238" alt="Confirm publication"> | <img src="docs/screens/publish-error.png" width="238" alt="Rejected schedule"> |
 
 </details>
 
 <details>
-<summary><strong>Attendance and manual lookup</strong> · 7 screens</summary>
+<summary><strong>Attendance and manual lookup</strong> · 8 screens</summary>
 
 | Empty roster | Attendance summary | No match |
 | :---: | :---: | :---: |
 | <img src="docs/screens/zero.png" width="238" alt="Empty roster"> | <img src="docs/screens/roster.png" width="238" alt="Attendance summary"> | <img src="docs/screens/no-match.png" width="238" alt="No match"> |
 
-| Matching names | Reference search | Confirm identity |
+| Matching names | Reference search | Early check-in notice |
 | :---: | :---: | :---: |
-| <img src="docs/screens/names.png" width="238" alt="Matching names"> | <img src="docs/screens/lookup.png" width="238" alt="Reference search"> | <img src="docs/screens/confirm.png" width="238" alt="Confirm identity"> |
+| <img src="docs/screens/names.png" width="238" alt="Matching names"> | <img src="docs/screens/lookup.png" width="238" alt="Reference search"> | <img src="docs/screens/checkin-warning.png" width="238" alt="Early check-in notice"> |
 
-| Manual admission |
-| :---: |
-| <img src="docs/screens/manual.png" width="238" alt="Manual admission"> |
+| Confirm identity | Manual admission |
+| :---: | :---: |
+| <img src="docs/screens/confirm.png" width="238" alt="Confirm identity"> | <img src="docs/screens/manual.png" width="238" alt="Manual admission"> |
 
 </details>
 
@@ -151,11 +168,11 @@ flutter analyze
 flutter test
 ```
 
-The [interaction tests](test/attendance_test.dart) check filter preservation and retrying the same booking after a lost admission response. The [gallery tests](test/gallery_test.dart) navigate the production screens, check disabled reservation buttons, recover from failed requests, and verify that two camera callbacks trigger one submission.
+The [interaction tests](test/attendance_test.dart) check filter preservation and retrying the same booking after a lost admission response. The [gallery tests](test/gallery_test.dart) navigate the production screens, including the Profile tab and confirmation dialogs, check disabled reservation buttons, recover from failed requests, and verify that two camera callbacks trigger one submission. The [profile tests](test/profile_test.dart), [pop-up tests](test/popups_test.dart), and [UI essentials tests](test/ui_essentials_test.dart) cover account summaries, check-in window warnings, accessibility scaling, and formatting guards.
 
 ### Refresh screenshots
 
-Run this from `flutter_application` with a Flutter SDK that includes the Roboto fonts under `engine/src/flutter/txt/third_party/fonts`. The test loads Material icons from the app bundle.
+Run this from `flutter_application` with a Flutter SDK that includes the Roboto fonts under `engine/src/flutter/txt/third_party/fonts` (and `bin/cache/artifacts/material_fonts/roboto-bold.ttf` when present). The test loads Material icons from the app bundle.
 
 ```sh
 flutter test --dart-define=CAPTURE=true test/gallery_test.dart

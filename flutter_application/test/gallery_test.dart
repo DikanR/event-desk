@@ -94,7 +94,8 @@ class GalleryApi extends AttendanceApi {
       booked = false,
       offline = false,
       denyLogin = false,
-      full = false;
+      full = false,
+      profileError = false;
   String outcome = 'accepted';
   Json draft = {
     ...workshop,
@@ -107,9 +108,14 @@ class GalleryApi extends AttendanceApi {
   final entries = <Json>[];
   late final loading = Completer<Json>();
   bool wait = false;
-  void login({bool organizer = false}) {
+  void login({bool organizer = false, String? name, String? email}) {
     session = {
-      'user': {'is_organizer': organizer},
+      'user': {
+        'id': organizer ? 2 : 1,
+        'name': name ?? (organizer ? 'Event Host' : 'Rani Putri'),
+        'email': email ?? (organizer ? 'host@example.org' : 'rani@example.org'),
+        'is_organizer': organizer,
+      },
     };
     notifyListeners();
   }
@@ -132,7 +138,11 @@ class GalleryApi extends AttendanceApi {
   @override
   Future<void> authenticate(bool register, Json fields) async {
     if (denyLogin) throw ApiError('Invalid credentials.');
-    login(organizer: fields['account_type'] == 'organizer');
+    login(
+      organizer: fields['account_type'] == 'organizer',
+      name: fields['name'] as String?,
+      email: fields['email'] as String?,
+    );
   }
 
   @override
@@ -168,7 +178,12 @@ class GalleryApi extends AttendanceApi {
         ),
       );
     }
-    if (path == 'me/registrations') return page(booked ? [booking] : []);
+    if (path == 'me/registrations') {
+      if (profileError) {
+        throw ApiError('Check your connection and try again.', uncertain: true);
+      }
+      return page(booked ? [booking] : []);
+    }
     if (path == 'me/registrations/42') return booking;
     if (path == 'events/1/registrations') {
       if (full) throw ApiError('This event is full.');
@@ -184,6 +199,9 @@ class GalleryApi extends AttendanceApi {
           : events[int.parse(path.split('/').last) - 1];
     }
     if (path == 'organizer/events') {
+      if (profileError) {
+        throw ApiError('Check your connection and try again.', uncertain: true);
+      }
       if (method == 'POST') {
         draft = {...draft, ...body!};
         return draft;
@@ -203,7 +221,13 @@ class GalleryApi extends AttendanceApi {
       };
     }
     if (path == 'organizer/events/4') {
-      if (body != null) draft = {...draft, ...body};
+      if (body != null) {
+        draft = {...draft, ...body};
+        if (draft['capacity'] is String) {
+          draft['capacity'] =
+              int.tryParse(draft['capacity'] as String) ?? draft['capacity'];
+        }
+      }
       return draft;
     }
     if (path.endsWith('/summary')) {
@@ -289,6 +313,10 @@ Future<void> fonts() async {
       '$root/engine/src/flutter/txt/third_party/fonts/Roboto-$weight.ttf',
     );
     font.addFont(file.readAsBytes().then((b) => ByteData.sublistView(b)));
+  }
+  final bold = File('$root/bin/cache/artifacts/material_fonts/roboto-bold.ttf');
+  if (bold.existsSync()) {
+    font.addFont(bold.readAsBytes().then((b) => ByteData.sublistView(b)));
   }
   await font.load();
   await (FontLoader(
@@ -536,6 +564,10 @@ void main() {
     await t.pumpAndSettle();
     await shot('draft-error', 'Enter a title');
     await t.enterText(find.byType(TextField).first, 'Mobile Prototyping');
+    await t.pump();
+    await back();
+    await shot('discard-confirm', 'Discard changes?');
+    await tap('Keep editing');
     await tap('Save draft');
     await tap('Mobile Prototyping');
     await shot('review', 'Publish event');
@@ -549,6 +581,7 @@ void main() {
     await tap('Save draft');
     api.rejectPublish = true;
     await tap('Publish event');
+    await shot('publish-confirm', 'Publish event?');
     await tap('Publish');
     await shot('publish-error', 'Check the event dates');
     api.rejectPublish = false;
@@ -591,6 +624,7 @@ void main() {
       await tap('Manage');
       await tap('Flutter Studio');
       await tap('Scan a pass');
+      await shot('checkin-warning', 'Check-in has not started');
       await tap('Continue anyway');
       await shot('denied', 'Camera unavailable');
       await tap('Look up attendee');
@@ -626,6 +660,39 @@ void main() {
         await tap('Scan next pass');
       }
       await tap('Look up attendee');
+    },
+  );
+  testWidgets(
+    'Profile tab displays guest, attendee, organizer, error retry and sign-out confirmation',
+    (t) async {
+      api.booked = true;
+      await start(t);
+      await tap('Profile');
+      await shot('profile-guest', 'Sign in to view your profile');
+      await tap('Sign in or create account');
+      await t.enterText(find.byType(TextField).first, 'rani@example.org');
+      await t.enterText(find.byType(TextField).last, 'example123');
+      await tap('Sign in');
+      await shot('profile-attendee', 'Rani Putri');
+      await tap('Sign out');
+      await shot('sign-out-confirm', 'Sign out?');
+      await tap('Sign out');
+      expect(find.text('Sign in to view your profile'), findsOneWidget);
+      await tap('Sign in or create account');
+      await tap('Create an attendee account');
+      await t.enterText(find.byType(TextField).first, 'Event Host');
+      await t.enterText(find.byType(TextField).at(1), 'host@example.org');
+      await t.enterText(find.byType(TextField).last, 'example123');
+      await tap('Organizer');
+      await tap('Create account');
+      await shot('profile-organizer', 'Event Host');
+      api.profileError = true;
+      await t.fling(find.byType(ListView), const Offset(0, 300), 1000);
+      await t.pumpAndSettle();
+      await shot('profile-error', 'Try again');
+      api.profileError = false;
+      await tap('Try again');
+      expect(find.text('Managed events'), findsOneWidget);
     },
   );
 }

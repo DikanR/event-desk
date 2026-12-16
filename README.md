@@ -16,9 +16,9 @@
 
 </div>
 
-| Find an event | Show your pass | Track arrivals |
-| :---: | :---: | :---: |
-| <img src="flutter_application/docs/screens/explore.png" width="238" alt="Find an event"> | <img src="flutter_application/docs/screens/pass.png" width="238" alt="Show your pass"> | <img src="flutter_application/docs/screens/roster.png" width="238" alt="Track arrivals"> |
+| Find an event | Show your pass | Track arrivals | View profile |
+| :---: | :---: | :---: | :---: |
+| <img src="flutter_application/docs/screens/explore.png" width="190" alt="Find an event"> | <img src="flutter_application/docs/screens/pass.png" width="190" alt="Show your pass"> | <img src="flutter_application/docs/screens/roster.png" width="190" alt="Track arrivals"> | <img src="flutter_application/docs/screens/profile-organizer.png" width="190" alt="View profile"> |
 
 *Flutter widget captures at 390 × 844 logical pixels. The bookings and QR code are fictional.*
 
@@ -33,6 +33,7 @@ An attendee finds **Flutter Studio** in Explore and reserves a free seat. At the
 | Publish a draft | Laravel validates ownership, capacity and the check-in schedule. |
 | Find two attendees with the same name | Masked email and a booking reference help the organizer confirm the right person. |
 | Review turnout | The roster shows each arrival’s time and method. An empty roster has no turnout percentage. |
+| Check your profile & activity | The Profile tab displays your role, registered and managed event counts, and sign-out confirmation. |
 
 ## Run the project
 
@@ -79,7 +80,7 @@ For local development, override the API URL with `http://10.0.2.2:8000/api/v1` o
 | Directory | Command | Coverage |
 | --- | --- | --- |
 | `flutter_application` | `flutter analyze` | Dart analyzer and lint rules |
-| `flutter_application` | `flutter test` | Discovery, accounts, passes, drafts, roster and simulated scans |
+| `flutter_application` | `flutter test` | Discovery, accounts, profile, passes, drafts, pop-ups, roster and simulated scans |
 | `web-api` | `php artisan test` | In-memory Laravel tests including pass ownership and repeat admission |
 
 Before a pilot, rehearse phone-to-phone scanning and concurrent entry against the deployment. The [mobile gallery](flutter_application/README.md#mobile-gallery) uses deterministic test data.
