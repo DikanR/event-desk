@@ -19,7 +19,7 @@ class AttendanceApi extends ChangeNotifier {
   static const storage = FlutterSecureStorage();
   static const base = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://qr-event-attendance.free.je/api/v1',
+    defaultValue: 'https://event-desk.wasmer.app/api/v1',
   );
   String get storageKey => 'attendance.session.$base';
   Json? session;
@@ -75,7 +75,7 @@ class AttendanceApi extends ChangeNotifier {
       }
       if (response.statusCode >= 500) {
         throw ApiError(
-          'The service could not confirm the request. Please retry.',
+          'The hosted API returned HTTP ${response.statusCode}. Check the server deployment logs.',
           uncertain: true,
         );
       }

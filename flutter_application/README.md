@@ -133,13 +133,16 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
 | --- | --- |
 | Android emulator with Artisan | `http://10.0.2.2:8000/api/v1` |
 | Android emulator with the XAMPP alias | `http://10.0.2.2/event-attendance/api/v1` |
+| Hosted API | `https://event-desk.wasmer.app/api/v1` |
 | Physical device or release | A reachable HTTPS URL ending in `/api/v1` |
 
-The [client](lib/api.dart) currently defaults to `http://qr-event-attendance.free.je/api/v1`. Release builds require an explicit HTTPS override with this default. The hosted HTTPS events endpoint returned an HTML browser challenge during verification. Check that `GET /events` returns a JSON object with a `data` array before using an endpoint for sign-in.
+The [client](lib/api.dart) defaults to the Wasmer API at `https://event-desk.wasmer.app/api/v1`. During configuration, this endpoint returned JSON HTTP 500 from `GET /events`. Check the Wasmer deployment logs and confirm the database migrations have completed before using registration or sign-in.
 
 ```sh
-flutter build apk --release --dart-define=API_BASE_URL=https://your-host.example/api/v1
+flutter build apk --release
 ```
+
+To override the API URL for another deployment, pass `--dart-define=API_BASE_URL=https://your-host.example/api/v1`.
 
 ## Tests
 

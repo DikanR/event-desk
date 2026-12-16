@@ -59,11 +59,10 @@ php artisan serve
 ```powershell
 cd flutter_application
 flutter pub get
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
-flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1 (If using Chrome)
+flutter run --dart-define=API_BASE_URL=https://event-desk.wasmer.app/api/v1
 ```
 
-For a physical phone or release build, use a reachable HTTPS endpoint that serves JSON. See the [hosted API note](flutter_application/README.md#api-configuration).
+For local development, override the API URL with `http://10.0.2.2:8000/api/v1` on an Android emulator or `http://127.0.0.1:8000/api/v1` in Chrome. See the [hosted API setup](flutter_application/README.md#api-configuration).
 
 **3. Publish the first event.** Create an account in the app. From `web-api`, run `php artisan organizer:approve person@example.com` with that account’s email, then sign in again. Open **Manage → New draft**, save the event, review it and publish. A second account can reserve a seat and present its pass during the check-in window.
 
