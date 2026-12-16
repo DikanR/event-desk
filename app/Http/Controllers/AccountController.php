@@ -16,9 +16,16 @@ class AccountController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|string|min:8|max:72',
+            'account_type' => 'sometimes|in:attendee,organizer',
         ]);
 
-        return DB::transaction(fn () => $this->session(User::create($data)->refresh(), 201));
+        return DB::transaction(function () use ($data) {
+            $user = User::create(collect($data)->except('account_type')->all());
+            $user->is_organizer = ($data['account_type'] ?? 'attendee') === 'organizer';
+            $user->save();
+
+            return $this->session($user->refresh(), 201);
+        });
     }
 
     public function login(Request $request)

@@ -6,6 +6,25 @@ use Illuminate\Support\Facades\Date;
 
 uses(RefreshDatabase::class);
 
+test('a registrant can choose the organizer account type', function () {
+    $response = $this->postJson('/api/v1/auth/register', [
+        'name' => 'Event Host',
+        'email' => 'host@example.test',
+        'password' => 'example-password',
+        'account_type' => 'organizer',
+    ])->assertCreated()->assertJsonPath('user.is_organizer', true);
+
+    $this->getJson('/api/v1/organizer/events', [
+        'Authorization' => 'Bearer '.$response->json('token'),
+    ])->assertOk();
+
+    $this->postJson('/api/v1/auth/register', [
+        'name' => 'Attendee',
+        'email' => 'attendee@example.test',
+        'password' => 'example-password',
+    ])->assertCreated()->assertJsonPath('user.is_organizer', false);
+});
+
 test('an attendee can retrieve a personal pass and only its organizer can admit it once', function () {
     $this->travelTo(Date::parse('2031-01-01 00:00:00', 'UTC'));
     $api = '/api/v1';
